@@ -1,0 +1,14 @@
+DIBIAA HUB UPDATE - SUPPORT TEAMS
+
+1. Replaced the missing Discord roles/members API routes with authenticated bot endpoints.
+2. Live member listing now uses Discord guild member fetch and reports the required Server Members Intent setup.
+3. Panel Builder now selects a Support Team rather than showing the individual roles inside the team.
+4. All roles assigned to the selected team are used for ticket permissions, notifications, claiming, and closing.
+5. Staff & Teams layout spacing and mobile responsiveness improved.
+6. The shared config.php has safe placeholders. Keep/create includes/config.local.php on the server with your private values.
+
+DEPLOY:
+- Upload htdocs/* into the website htdocs directory.
+- Deploy Dibiaa_bot-main to Render.
+- Enable Server Members Intent in Discord Developer Portal > Bot and restart Render.
+- Rotate previously exposed DB, Discord client-secret, and API-key credentials.

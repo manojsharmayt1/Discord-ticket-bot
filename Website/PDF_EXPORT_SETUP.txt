@@ -1,0 +1,19 @@
+DIBIAA HUB - EXACT HTML PDF DESIGN
+
+This package uses the HTML transcript design you supplied and fills it from the
+selected ticket's database record and saved Discord messages. It renders with
+the browser so the original CSS layout, fonts, emoji, avatars, embeds, and buttons
+are preserved.
+
+UPLOAD
+1. Back up the current website files.
+2. Upload the CONTENTS of this ZIP's htdocs folder into your hosting htdocs folder.
+3. Keep the folder structure intact and preserve your private
+   includes/config.local.php file.
+
+USING PDF EXPORT
+1. Open the ticket's existing PDF export link.
+2. In the browser print window, choose "Save as PDF" and save the file.
+
+Discord avatars and attachment previews load in the browser from Discord's CDN.
+The user's browser needs internet access to display those images.

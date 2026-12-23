@@ -1,0 +1,23 @@
+Dibiaa Hub - Birthday & Congratulations Scheduler Update
+
+What changed
+- Celebration type and delivery frequency are now independent dropdowns.
+  - Celebration type: Birthday or Congratulations.
+  - Delivery frequency: Repeat every year or Send once.
+- Added a visual Discord embed builder to the scheduler.
+- Supports up to 10 embeds per scheduled message, with title/heading, description, URL, accent color, author, thumbnail, image, fields, footer and timestamp.
+- Added Birthday Card, Congratulations, Elegant and Announcement templates.
+- Added live Discord-style preview, add/remove/reorder embed controls and saved embed JSON.
+- Scheduled bot delivery now sends the configured embeds and replaces {name}, {mention}, {event} and {date} placeholders in text and embed content.
+- Existing schedules are migrated automatically when Group Messages is opened. Legacy Birthday records become Birthday + Repeat yearly; legacy Congratulations records become Congratulations + Send once.
+
+Deployment
+1. Upload the website files to htdocs, preserving includes/config.local.php and any private environment configuration.
+2. Deploy the bot files to the existing Render service.
+3. Open Group Messages once while signed in. The page runs the additive MySQL schema migration and syncs saved schedules to the bot.
+4. Hard refresh the browser (Ctrl+Shift+R).
+
+Notes
+- The schedule is stored in MySQL. The bot worker must be online for automatic delivery.
+- Discord may reject DMs if the recipient has disabled server-member DMs.
+- PHP and JavaScript syntax checks are included in the update verification; live Discord delivery still requires a real server test.

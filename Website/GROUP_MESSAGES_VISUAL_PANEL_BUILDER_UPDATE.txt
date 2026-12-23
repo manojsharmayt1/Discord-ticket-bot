@@ -1,0 +1,21 @@
+Dibiaa Hub - Group Messages Visual Panel Builder
+
+What's new:
+- Added the Visual Message Panel Builder to Group Messages > Compose and send.
+- Added Welcome, Rules, Announcement and Ticket Update templates.
+- Supports up to 10 Discord embeds in one message.
+- Supports embed title, description, URL, accent color, author, thumbnail, image, fields, footer and timestamp.
+- Supports adding, removing and reordering embeds, adding/removing fields, and live Discord-style preview.
+- Text caption, uploaded image and embed panels can be sent together.
+- Existing channel and member DM destinations are retained.
+- Message history labels messages containing embeds as group_embed.
+- Paired Discord bot endpoint now validates and sends embeds for channel messages and member DMs.
+
+Deployment:
+1. Back up the website and bot projects.
+2. Upload/replace the website ZIP contents in htdocs. Preserve private config files and credentials.
+3. Deploy the bot ZIP contents to the existing Render bot service.
+4. Confirm the website BOT_API_URL and BOT_API_KEY match the bot service.
+5. Hard-refresh Group Messages (Ctrl + Shift + R).
+
+No database migration is required. Actual delivery must be tested in the connected Discord server after deployment.

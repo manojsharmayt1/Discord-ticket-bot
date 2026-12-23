@@ -1,0 +1,1 @@
+setTimeout(()=>{if(!document.hidden)location.reload()},20000);

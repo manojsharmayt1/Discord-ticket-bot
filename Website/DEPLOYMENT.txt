@@ -1,0 +1,32 @@
+DIBIAA HUB - DISCORD PANEL PUBLISH FIX
+======================================
+
+Root cause fixed:
+The bot previously compressed the entire panel configuration and stored it in
+an invisible Unicode sequence inside the Discord embed footer. Discord limits
+embed footer text to 2,048 characters, so larger forms failed to publish.
+
+New design:
+- Discord embed footer stores only a compact DH2 panel reference, owner ID and
+  per-panel ticket sequence.
+- Full panel settings and saved form fields are retrieved from the authenticated
+  website API (api/bot.php, action=panel_get) when needed.
+- The API verifies panel ID + owner Discord ID + guild ID before returning data.
+- Legacy DH1/hidden-footer panels remain readable for backward compatibility.
+- Ticket sequence remains stored in the compact footer and survives Render restarts.
+
+Deploy BOTH parts:
+1. Website: upload the ZIP's htdocs contents to InfinityFree htdocs.
+2. Preserve your existing includes/config.local.php and database. Do not reset DB.
+3. Bot: replace the Render bot project with Dibiaa_bot-main from this ZIP.
+4. Keep the same Render environment variables. WEBSITE_API_URL must point to
+   https://YOUR-DOMAIN/api/bot.php and API_KEY must match the website BOT_API_KEY.
+5. Deploy/restart the Render service.
+6. In the website, open the panel and click Save & Publish once to update the
+   existing Discord message to the compact DH2 footer format.
+
+Validation performed:
+- Node.js syntax check passed.
+- PHP syntax checks passed for all PHP files.
+- ZIP integrity test passed.
+- Live Discord/InfinityFree/Render integration still requires deployment testing.

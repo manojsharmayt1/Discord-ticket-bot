@@ -1,0 +1,8 @@
+2026-12-21 Message Automations update
+
+- Added multi-embed panel support to Message Automations using the Embed panels JSON editor. Supports up to 10 Discord embeds per message, with title, description, color, author, thumbnail, image, fields, footer and timestamp.
+- Added Ticket creator (personal DM) as a destination. For ticket_claimed, the bot sends the configured text/embed message to the original ticket opener, not the staff member who claimed it.
+- Added {ticket} placeholder as an alias for the ticket channel name. Existing text and image automations remain supported.
+- The website migration runs when Message Automations is opened: adds embed_json and expands destination_type to ticket_creator.
+
+Deploy both paired ZIPs. Deploy the website ZIP to htdocs and replace the Render bot project with the bot ZIP, then redeploy. Keep secrets in private config/Render environment. Test with a test ticket; the ticket creator must allow DMs from server members or Discord may reject the DM.

@@ -1,0 +1,18 @@
+Dibiaa Hub - Visual Message Panel Builder
+
+What's new on Message Automations:
+- Visual embed editor replaces the raw JSON textarea.
+- Welcome, Rules, Announcement and Ticket Update starter templates.
+- Add up to 10 embeds to one Discord message.
+- Edit title, description, URL, accent color, author, thumbnail, main image, fields and footer.
+- Add/remove/reorder embeds and add/remove fields.
+- Live Discord-style preview.
+- Existing embed_json database storage and bot API sync are retained.
+
+Deployment:
+1. Back up the existing website folder and database.
+2. Upload/replace the files from this ZIP in htdocs, preserving your private includes/config.php.
+3. No database migration is required for the visual builder.
+4. Clear browser cache or hard-refresh Message Automations.
+
+The paired bot update also dispatches ticket_unclaimed automations and includes ticket_creator_id on ticket-created and ticket-closed events so Ticket Creator (personal DM) can resolve the original ticket owner.

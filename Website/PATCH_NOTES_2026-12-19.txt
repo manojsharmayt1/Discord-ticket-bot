@@ -1,0 +1,23 @@
+DIBIAA HUB PATCH NOTES
+Build date: 2026-12-19
+
+Website ZIP updates
+1. Google Sheets integration now sends the expanded ticket record: ticket/database IDs, ticket code/number, panel ID/name, channel/server IDs, subject, department, problem, description, additional requirement, Discord user and ID, requester, deadline, status, claimant, closer, close reason, rating, created/updated/closed timestamps. The Apps Script sample creates a 27-column header row and appends the full record.
+2. Ticket sequence reset now shows the actual Render/Discord error in the website flash message. The bot reset endpoint can recover a panel from its in-memory published-panel cache if the Discord message footer cannot be decoded, and returns a more useful diagnostic.
+3. Group Messages now offers a manual Discord user ID fallback for one-off DMs when the server member list cannot be loaded. Discord still must be able to resolve the member and allow DMs.
+4. Analytics now includes four visual comparisons: ticket status distribution, 7-day ticket creation trend, panel ticket volume, and panel-wise status comparison.
+5. Message Automations now offers more event triggers: ticket unclaimed, panel published/disabled, member leave, and member role removed, in addition to the existing triggers. The database helper migrates the condition enum when the page loads.
+6. Activity Logs now records and labels ticket-panel button clicks and shows more Discord event detail fields.
+
+Bot ZIP updates
+1. Panel button clicks are recorded in the activity event stream.
+2. Recent in-memory Discord event retention increased from 500 to 5,000 events.
+3. Added member join, member leave, and member role add/remove event listeners for Message Automations.
+4. Added automation dispatch for ticket unclaim and panel publish/disable events.
+5. Ticket reset failures now include the underlying Discord API diagnostic in Render logs and the API response.
+
+Important setup notes
+- To populate Discord member dropdowns, enable Server Members Intent in Discord Developer Portal > Application > Bot, save, and redeploy/restart the Render bot. The manual Discord user ID field is a fallback for one-off DMs, not a replacement for the intent.
+- The Google Sheets Apps Script must be redeployed as a Web App after replacing its code. Use the new /exec URL, set SPREADSHEET_ID and SHARED_SECRET in Script Properties, and ensure the shared secret matches the Dibiaa integration.
+- Deploy both ZIPs together: website files to htdocs and bot files to the Render service. Keep private config.local.php and Render secrets out of the ZIP.
+- These changes do not yet implement the larger custom Group Message Panel builder (reusable birthday/work-anniversary/festival templates, nested message cards, multi-panel batch campaigns) or a full persistent Discord gateway audit pipeline. Those require additional UI/database design and testing rather than a safe one-line patch.

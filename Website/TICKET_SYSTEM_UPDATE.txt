@@ -1,0 +1,26 @@
+DIBIAA TICKET SYSTEM UPDATE
+===========================
+
+BOT CHANGES
+- Ticket channels use panel-title-based names with per-panel sequential IDs, e.g. maintenance-1, maintenance-2.
+- Sequence is stored in the published Discord panel message and survives bot restarts.
+- Each panel has an independent counter. Reset Ticket ID resets only the selected panel; next ticket is #1.
+- Ticket channel topics no longer expose owner IDs, user IDs, role IDs, or transcript channel IDs. Ticket metadata is stored in a hidden embed footer.
+- Only the ticket opener, bot, and roles assigned to the panel's Support Team receive channel overwrites. No support role is pinged on ticket creation.
+- Claim posts a status message. Unclaim deletes that status message and restores the Claim button.
+- Close stores the transcript in the website database, or falls back to the configured transcript channel / opener DM before deleting the Discord channel.
+- Ticket list, transcript lookup, max-open-ticket checks, and close-on-member-leave read the hidden metadata and remain compatible with legacy ticket topics.
+
+DEPLOYMENT
+1. Deploy the Dibiaa_bot-main folder to the existing Render bot service. Keep your existing Render environment variables.
+2. Upload the htdocs contents from this package to InfinityFree. Back up the existing htdocs first.
+3. Keep your private includes/config.local.php and do not replace it with the example file.
+4. Keep the existing MySQL database. No database reset is required.
+5. Ensure the bot has Manage Channels, View Channels, Send Messages, Read Message History, Embed Links, Attach Files, and Manage Roles where applicable.
+6. Set the Support Team in each panel. Publish each panel again once so its hidden panel metadata includes the counter and message reference.
+7. Use Reset Ticket ID from the Panels list when you want that panel's next ticket to start at #1.
+
+VALIDATION
+- Run `npm run check` in Dibiaa_bot-main.
+- Run `php -l` on all PHP files.
+- Test open, claim, unclaim, close, transcript delivery, panel counter increment, bot restart, and reset on a test Discord server before production.

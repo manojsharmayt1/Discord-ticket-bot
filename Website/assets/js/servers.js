@@ -1,0 +1,1 @@
+(()=>{const input=document.getElementById('serverSearch');if(input)input.addEventListener('input',()=>{const q=input.value.toLowerCase();document.querySelectorAll('[data-server-search]').forEach(card=>card.hidden=!card.dataset.serverSearch.includes(q));});})();
