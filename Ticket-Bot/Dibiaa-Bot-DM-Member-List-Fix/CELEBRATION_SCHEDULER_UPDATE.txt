@@ -1,0 +1,7 @@
+Dibiaa Discord Bot - Celebration Scheduler Update
+
+- Scheduled-message sync now accepts up to 10 Discord embeds per schedule.
+- Scheduled delivery sends caption text, embeds and optional image attachment together.
+- Embed and caption placeholders supported: {name}, {mention}, {event}, {date}.
+- Yearly repetition is still controlled by schedule_type='birthday'; one-time delivery uses schedule_type='congratulations'. The website now maps the separate Repeat yearly / Send once dropdown to this worker contract.
+- The bot syntax check passed. Test an actual scheduled send in the target Discord server after deployment.
